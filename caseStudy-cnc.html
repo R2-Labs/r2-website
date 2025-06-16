@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>R2 Labs - CNC Machine-tending Robot</title>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://www.r2-labs.io" />
+    <meta name="description"
+        content="Automation and Robotics Control for the Modern Workforce"> 
+
+
+    <meta name="keywords"
+        content="R2 Labs robotics, robotics, automation, atlanta, robotics solutions, automation solutions, robots">
+    <meta name="author" content="R2 Labs">
+
+    <meta property="og:site_name" content="R2 Labs" />
+    <meta property="og:title" content="R2 Labs">
+    <meta property="og:description"
+        content="Automation and Robotics Control for the Modern Workforce"> 
+
+
+    <meta property="og:image" content="./images/previewLogo.png">
+    <meta property="og:url" content="https://www.r2-labs.io">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="R2 Labs" />
+
+    <meta itemprop="name" content="R2 Labs" />
+    <meta itemprop="url" content="https://www.r2-labs.io" />
+    <meta itemprop="description"
+        content="R2 Labs is a provider of mechatronic design, development, and implementation solutions that span from product ideation to production" />
+    <meta itemprop="image" content="./images/logo.svg" />
+    <meta itemprop="thumbnailUrl" content="./images/logo.svg" />
+    <link rel="image_src" content="./images/logo.svg" />
+
+    <!--Google Analytics-->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-3YYZ5FW7CW"></script>
+
+
+    <!--Favicons-->
+    <link rel="icon" type="image/png" href="./images/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./images/favicons//favicon.svg" />
+    <link rel="shortcut icon" href="./images/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png" />
+    <!-- <link rel="manifest" href="./images/favicons/site.webmanifest" /> -->
+    <meta name="theme-color" content="#ffffff">
+
+    <!--Import CSS-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css\style.css">
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-3YYZ5FW7CW');
+    </script>
+
+
+
+    <!-- Loader overlay -->
+    <div id="loaderOverlay" class="active">
+        <div id="loader" class="spinFast"></div>
+    </div>
+
+    <!-- Logo -->
+    <a href="./index.html" aria-label="Returns to home page">
+        <div id="logo" alt="R2 Labs logo">
+        </div>
+    </a>
+
+    <!-- Nav -->
+    <div id="navTrigger" onclick="toggleNav()"></div>
+
+    <!--Header-->
+    <div class="header"></div>
+    <div id="navWrapper">
+
+        <ul id="nav">
+            <li><a href="./solutions.html" onclick="toggleNav()">Solutions</a></li>
+            <li><a href="./caseStudies.html" class="active" onclick="toggleNav()">Case Studies</a></li>
+            <li><a href="./media.html" onclick="toggleNav()">Media</a></li>
+            <li><a href="./about.html" onclick="toggleNav()">About</a></li>
+            <li><a href="./contactus.html" onclick="toggleNav()">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="main-progressbar-container">
+        <div id="main-progressbar"></div>
+    </div>
+
+    <section class="video-container">
+        <video autoplay loop id="video-background" muted plays-inline>
+            <source src="video/formlogic.mp4" type="video/mp4">
+        </video>
+
+        <div class="section" id="mainHero">
+            <div class="container" style="margin-top: 35vh">
+                <div class="row">
+                    <div class="col s12 m12 l12" data-aos="fade-down" data-aos-delay="1000">
+                        <h1 class="center-align">CNC Machine-tending Robot</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="#intro" aria-label="Scrolls down to next section">
+        <div class="down"></div>
+    </a>
+
+
+    <div class="section half pcb" id="intro">
+        <div class="container">
+            <h4 class="center-align uppercase">Overview</h4>
+            <div class="spacer-24"></div>
+            <div class="row">
+                <div class="col s12 m1 l2"></div>
+                <div class="col s12 m10 l8">
+                    <h5 class="center-align" style="opacity: 0.7">This case study discusses the implementation of three
+                        CNC machine-tending railed robots for a groundbreaking lights-out factory startup. R2 Labs used
+                        the R2 Autonomy Controller (RAC) to construct the control system for this high-mix low-volume
+                        environment. The robots were able to tend cells of CNC machines and execute work orders from the
+                        facility Manufacturing Execution System (MES). This allowed for custom parts to seamlessly be
+                        taken from through all phases of machining, post processing, and quality inspection.</h5>
+                </div>
+                <div class="col s12 m1 l2"></div>
+            </div>
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+            <div class="row">
+                <div class="col s12 m6 l6">
+                    <h4 class="uppercase">Background</h4>
+                    <p>Machine downtime costs American manufacturers $50 billion per year. As labor costs and onshoring
+                        continue to increase, the manufacturing industry needs to adapt. Lights-out factories offer a
+                        solution to these growing demands as their complete automation can save businesses time and
+                        money by operating 24/7 with minimal human supervision.</p>
+                    <p>R2 Labs was tasked by a cutting-edge manufacturing startup to build the software and install the
+                        hardware for multiple 4-axis CNC tending railed robots.</p>
+                </div>
+                <div class="col s12 m6 l6">
+                    <img src="./images/formlogic/formlogic2.jpg" class="circular">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section half lighter">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m6 l6">
+                    <img src="./images/formlogic/formlogic2.jpg" class="circular">
+                </div>
+                <div class="col s12 m6 l6">
+                    <h4 class="uppercase">Solution</h4>
+                    <p>After installing the machine-tending robot, R2 Labs implemented the RAC to control and monitor
+                        all operations, thereby allowing it to do the following:</p>
+                    <p>1. Link to the preexisting factory MES for timing and automatic loading and unloading of parts
+                    </p>
+                    <p>2. Interface with AMRs for unloading work pieces and loading finished pieces</p>
+                    <p>3. Communicate with CNC machines using OPC-UA</p>
+                    <p>4. Handle all realtime motion and IO control tasks within the RAC Linux environment</p>
+                    <p>5. Meet OSHA safety standards through use integrated safety PLCs and LiDARs</p>
+                    <p>Shop personnel can now monitor and modify operations remotely, a critical step for nighttime use
+                        with minimal supervision</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section half">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m6 l6">
+                    <h4 class="uppercase">Results</h4>
+                    <p>R2 Labs installed three RAC-controlled robots that tended six CNC machines each. The RAC allowed
+                        for total remote control and monitoring of facility operations, allowing employees to have eyes
+                        on the plant at all times and to modify job orders from afar.</p>
+                </div>
+                <div class="col s12 m6 l6">
+                    <video autoplay loop muted plays-inline style="width: 100%; border-radius: 20px;">
+                        <source src="video/formlogic.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <div class="spacer-24"></div>
+            <div class="row">
+                <div class="col s12 m1 l2"></div>
+                <div class="col s12 m10 l8">
+                    <h5 class="center-align" style="opacity: 0.7">The automated machine tending controllers that R2 Labs
+                        developed for this deployment gave the customer an automated system for machine tending and
+                        material handling, demonstrating the real possibility of a fully lights-out factory. The
+                        customer enjoyed greatly reduced labor costs due to decreased employment needs and operator
+                        training requirements. The modularity and flexibility of the RAC allows for easy integration and
+                        expansion into multiple pre-existing systems, such as the facility MES and commercially
+                        available safety components.</h5>
+                </div>
+                <div class="col s12 m1 l2"></div>
+            </div>
+
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+
+            <div class="row">
+                <div class="col s12 m1 l2">
+                </div>
+                <div class="col s12 m10 l8" data-aos="fade-down" data-aos-delay="150">
+                    <h4 class="center-align">It's time for a smarter way </br>to control your equipment</h4>
+                    <div class="spacer-16"></div>
+                    <a href="./contactus.html"><button style="margin: 0 auto; display: block;">Contact Us</button></a>
+                </div>
+                <div class="col s12 m1 l2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-copyright">
+            <div class="container">
+                <img loading="lazy" alt="R2 Labs logo" src="./images/logo.svg"
+                    style="width: 200px; display: block; margin: 0 auto;">
+                <p class="center-align">© <span id="current-year"></span> R2 Labs, LLC. All rights reserved.</p>
+                <a href="https://www.linkedin.com/company/r2labs-engineering/" target="blank"><img
+                        src="./images/icons/linkedin.svg" alt="LinkedIn" class="linkedin"></a>
+            </div>
+        </div>
+    </div>
+
+    <!--Import jQuery before materialize.js-->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="text/javascript" src="./js/main.js"></script>
+    <!-- <script type="text/javascript" src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script> -->
+
+</body>
+
+</html>

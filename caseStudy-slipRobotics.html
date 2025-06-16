@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>R2 Labs - Slip Robotics Pallet Robot</title>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://www.r2-labs.io" />
+    <meta name="description"
+        content="Automation and Robotics Control for the Modern Workforce"> 
+
+
+    <meta name="keywords"
+        content="R2 Labs robotics, robotics, automation, atlanta, robotics solutions, automation solutions, robots">
+    <meta name="author" content="R2 Labs">
+
+    <meta property="og:site_name" content="R2 Labs" />
+    <meta property="og:title" content="R2 Labs">
+    <meta property="og:description"
+        content="Automation and Robotics Control for the Modern Workforce"> 
+
+
+    <meta property="og:image" content="./images/previewLogo.png">
+    <meta property="og:url" content="https://www.r2-labs.io">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="R2 Labs" />
+
+    <meta itemprop="name" content="R2 Labs" />
+    <meta itemprop="url" content="https://www.r2-labs.io" />
+    <meta itemprop="description"
+        content="R2 Labs is a provider of mechatronic design, development, and implementation solutions that span from product ideation to production" />
+    <meta itemprop="image" content="./images/logo.svg" />
+    <meta itemprop="thumbnailUrl" content="./images/logo.svg" />
+    <link rel="image_src" content="./images/logo.svg" />
+
+    <!--Google Analytics-->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-3YYZ5FW7CW"></script>
+
+
+
+    <!--Favicons-->
+    <link rel="icon" type="image/png" href="./images/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./images/favicons//favicon.svg" />
+    <link rel="shortcut icon" href="./images/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png" />
+    <!-- <link rel="manifest" href="./images/favicons/site.webmanifest" /> -->
+    <meta name="theme-color" content="#ffffff">
+
+    <!--Import CSS-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css\style.css">
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-3YYZ5FW7CW');
+    </script>
+
+
+
+    <!-- Loader overlay -->
+    <div id="loaderOverlay" class="active">
+        <div id="loader" class="spinFast"></div>
+    </div>
+
+    <!-- Logo -->
+    <a href="./index.html" aria-label="Returns to home page">
+        <div id="logo" alt="R2 Labs logo">
+        </div>
+    </a>
+
+    <!-- Nav -->
+    <div id="navTrigger" onclick="toggleNav()"></div>
+
+    <!--Header-->
+    <div class="header"></div>
+    <div id="navWrapper">
+
+        <ul id="nav">
+            <li><a href="./solutions.html" onclick="toggleNav()">Solutions</a></li>
+            <li><a href="./caseStudies.html" class="active" onclick="toggleNav()">Case Studies</a></li>
+            <li><a href="./media.html" onclick="toggleNav()">Media</a></li>
+            <li><a href="./about.html" onclick="toggleNav()">About</a></li>
+            <li><a href="./contactus.html" onclick="toggleNav()">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="main-progressbar-container">
+        <div id="main-progressbar"></div>
+    </div>
+
+    <div class="section slip" id="mainHero">
+        <div class="container" style="margin-top: 35vh">
+            <div class="row">
+                <div class="col s12 m12 l12" data-aos="fade-down" data-aos-delay="1000">
+                    <h1 class="center-align">Pallet Loading/Unloading Robot</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#intro" aria-label="Scrolls down to next section">
+        <div class="down"></div>
+    </a>
+
+
+    <div class="section half pcb" id="intro">
+        <div class="container">
+            <h4 class="center-align uppercase">Overview</h4>
+            <div class="spacer-24"></div>
+            <div class="row">
+                <div class="col s12 m1 l2"></div>
+                <div class="col s12 m10 l8">
+                    <h5 class="center-align" style="opacity: 0.7">Slip Robotics manufactures robots to deliver the last
+                        mile problem for the shipping warehouse. These robots load pallets onto trucks and unload them
+                        to the final destination. Each robot has many sensors integrated into it so all the tasks can be
+                        autonomous between many types of manufacturing environment. In this project, Slip Robotics came
+                        to R2 Labs to develop their firmware and integration to their version 3 robots which are based
+                        on ROS and CANopen.</h5>
+                </div>
+                <div class="col s12 m1 l2"></div>
+            </div>
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+            <div class="spacer-40"></div>
+            <div class="row">
+                <div class="col s12 m6 l6">
+                    <h4 class="uppercase">Background</h4>
+                    <p>Slip Robotics has a solution to solve the last mile problem for many manufacturing plants. These
+                        plants need a reliable way to automate the loading and unloading of the goods pallets from
+                        companies manufacturing buildings to their shipping/receiving building. <b>Normally, operators
+                            at those buildings would spend time on the forklift to load and unload all of the pallets
+                            into the trucks for transport but those types of systems can take up a lot of space and time
+                            in which the operators can be doing.</b> Slip Robotics' robots can load and unload those
+                        pallets without human intervention with minimal space and time requirements which frees up
+                        operators for other tasks. In addition, to increase efficiency, the robots can also operate
+                        during off hours.
+                    </p>
+                    <p>Slip hired R2 Labs to design and integrate all of their new boards together with ROS and
+                        communicated using CANopen. The system includes IO system, user interface, GPS, IMU, power
+                        control, and motor control. This will greatly improve the reliability of the robots and this new
+                        architecture will allow the robots to be easily expandable for future updates.
+                    </p>
+                </div>
+                <div class="col s12 m6 l6">
+                    <img src="./images/slip/slip3.jpg" class="circular">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section half lighter">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m6 l6">
+                    <img src="./images/slip/slip2.png" class="circular">
+                </div>
+                <div class="col s12 m6 l6">
+                    <h4 class="uppercase">Solution</h4>
+                    <p>R2 designed the entire firmware for the different boards to communicate to the main PC using ROS
+                        nodes. CANopen allows the boards to communicate with speeds for time critical information due to
+                        robot safety standards for the manufacturing environment. All these systems that control all of
+                        the hardware for the robot synchronize with the vision, lidar, and safety to complete a fully
+                        autonomous system for loading and unloading of trucks.
+                    </p>
+
+                    <span>A fully autonomous system for loading and unloading of trucks</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section half">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m6 l6">
+                    <h4 class="uppercase">Results</h4>
+                    <p>This will not only increase productivity for the last mile problem of manufacturing plants but
+                        also increase the safety standards at the workplace. With the robots in place, less operators
+                        will have to be around hazard zones and the autonomous nature of it will allow companies to
+                        operate longer during off hours to increase productivity.</p>
+                </div>
+                <div class="col s12 m6 l6">
+                    <img src="./images/slip/slip1.gif" style="border-radius: 20px">
+                </div>
+            </div>
+
+            <div class="spacer-24"></div>
+            <div class="row">
+                <div class="col s12 m1 l2"></div>
+                <div class="col s12 m10 l8">
+                    <h5 class="center-align" style="opacity: 0.7">R2 Labs is committed to having open communication
+                        protocols with our own RAC system. We also use the same CANopen for the open source nature, the
+                        reliability, and ultimately, the expandability of the protocol. This allows us to help companies
+                        like Slip Robotics jump start their development process and leave it open for much more
+                        possibilities.</h5>
+                </div>
+                <div class="col s12 m1 l2"></div>
+            </div>
+
+            <div class="row">
+                <div class="col s12 m1 l2">
+                </div>
+                <div class="col s12 m10 l8" data-aos="fade-down" data-aos-delay="150">
+                    <div class="spacer-32"></div>
+                    <div class="spacer-32"></div>
+                    <div class="spacer-32"></div>
+                    <h4 class="center-align">Reach out to us for help with your own automation needs</h4>
+                    <div class="spacer-32"></div>
+                    <a href="./contactus.html"><button style="margin: 0 auto; display: block">Contact Us</button></a>
+                </div>
+                <div class="col s12 m1 l2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-copyright">
+            <div class="container">
+                <img loading="lazy" alt="R2 Labs logo" src="./images/logo.svg"
+                    style="width: 200px; display: block; margin: 0 auto;">
+                <p class="center-align">© <span id="current-year"></span> R2 Labs, LLC. All rights reserved.</p>
+                <a href="https://www.linkedin.com/company/r2labs-engineering/" target="blank"><img
+                        src="./images/icons/linkedin.svg" alt="LinkedIn" class="linkedin"></a>
+            </div>
+        </div>
+    </div>
+
+    <!--Import jQuery before materialize.js-->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="text/javascript" src="./js/main.js"></script>
+    <!-- <script type="text/javascript" src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script> -->
+
+</body>
+
+</html>
