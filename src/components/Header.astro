@@ -1,0 +1,88 @@
+---
+import nav from '../data/nav.json';
+
+interface Props {
+  /** Page key; highlights the top-level item whose `match` list contains it */
+  active?: string;
+}
+
+const { active } = Astro.props;
+const cta = { label: 'Book a Demo', href: 'https://cal.com/r2labs' };
+const isActive = (item: (typeof nav)[number]) => !!active && item.match.includes(active);
+
+// Mobile accordion: add an overview link when the top-level page isn't already a sub-item
+const withOverview = (item: (typeof nav)[number]) => {
+  const linked = item.columns.some((c) => c.items.some((i) => i.href === item.href));
+  return linked ? [] : [{ label: `${item.label} Overview`, href: item.href }];
+};
+---
+
+<!-- Loader overlay -->
+<div id="loaderOverlay" class="active">
+  <div id="loader" class="spinFast"></div>
+</div>
+
+<header class="site-nav" id="siteNav" data-menu={nav[0].key}>
+  <div class="site-nav__bar">
+    <a class="site-nav__logo" href="./index.html" aria-label="R2 Labs home">
+      <img src="./images/logo.svg" alt="R2 Labs" width="237" height="69">
+    </a>
+
+    <div class="site-nav__links" role="navigation" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} data-menu={item.key} class:list={['site-nav__link', { 'is-active': isActive(item) }]}
+          aria-current={isActive(item) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </div>
+
+    <a class="site-nav__cta" href={cta.href} target="_blank" rel="noopener">{cta.label}</a>
+
+    <button class="site-nav__toggle" id="siteNavToggle" type="button" aria-label="Open menu"
+      aria-expanded="false" aria-controls="siteNavMenu" onclick="toggleNav()"></button>
+  </div>
+
+  <!-- Desktop mega menu: revealed when the pill expands on hover -->
+  <div class="site-nav__mega">
+    {nav.map((item) => (
+      <div class="site-nav__menu" data-menu-panel={item.key}>
+        {item.columns.map((col) => (
+          <div class="site-nav__col">
+            <p class="site-nav__col-title">{col.title}</p>
+            <ul>
+              {col.items.map((sub) => (
+                <li><a class="site-nav__sublink" href={sub.href}>{sub.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <!-- Mobile menu: shown when the pill expands to fullscreen -->
+  <div class="site-nav__accordion" id="siteNavMenu" role="navigation" aria-label="Primary mobile">
+    {nav.map((item) => (
+      <div class:list={['site-nav__acc-item', { 'is-active': isActive(item) }]}>
+        <button class="site-nav__acc-trigger" type="button" aria-expanded="false"
+          aria-controls={`acc-${item.key}`} id={`acc-btn-${item.key}`}>
+          <span>{item.label}</span>
+          <span class="site-nav__chevron" aria-hidden="true"></span>
+        </button>
+        <div class="site-nav__acc-panel" id={`acc-${item.key}`} role="region" aria-labelledby={`acc-btn-${item.key}`}>
+          <div class="site-nav__acc-inner">
+            {withOverview(item).map((o) => (
+              <a class="site-nav__sublink site-nav__overview" href={o.href}>{o.label}</a>
+            ))}
+            {item.columns.map((col) => (
+              <div class="site-nav__acc-group">
+                {item.columns.length > 1 && <p class="site-nav__col-title">{col.title}</p>}
+                {col.items.map((sub) => (
+                  <a class="site-nav__sublink" href={sub.href}>{sub.label}</a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</header>

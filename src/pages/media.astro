@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<BaseLayout title="R2 Labs - Media" activeNav="media">
+  <Hero page="media" />
+
+  <div class="section half" id="news">
+      <div class="container">
+          <div class="row">
+              <h4 class="center-align uppercase">Press</h4>
+              <div class="spacer-32"></div>
+              <div class="col s12 m6 l6">
+                  <a href="https://www.tagonline.org/tagwire/announcing-the-2024-top-40-innovative-companies-in-georgia/"
+                      target="blank">
+                      <div class="card press">
+                          <div class="card-image">
+                              <img loading="lazy" alt="Top 40 companies in Georgia" src="images/news/top40.jpg">
+                          </div>
+                          <div class="card-content">
+                              <h4 class="card-title">R2 Labs named one of the top 40 most innovative companies in
+                                  Georgia</h4>
+                          </div>
+                      </div>
+                  </a>
+              </div>
+              <div class="col s12 m6 l6">
+                  <a href="https://www.arduino.cc/pro/case-studies-r2-labs/" target="blank">
+                      <div class="card press">
+                          <div class="card-image">
+                              <img loading="lazy" alt="R2 Partners with Arduino" src="images/news/arduino.jpg">
+                          </div>
+                          <div class="card-content">
+                              <h4 class="card-title">R2 Labs partners with Arduino to make modern automation equipment
+                                  systems more accessible</h4>
+                          </div>
+                      </div>
+                  </a>
+              </div>
+          </div>
+          <div class="row">
+              <div class="spacer-32"></div>
+              <div class="spacer-32"></div>
+              <h4 class="center-align uppercase">LinkedIn</h4>
+
+              <script is:inline src="https://cdn.commoninja.com/sdk/latest/commonninja.js" defer></script>
+              <div class="commonninja_component pid-f2f386c6-2a43-4c38-9739-1f1e13f569e6"></div>
+          </div>
+      </div>
+  </div>
+
+  <!-- Elfsight LinkedIn Feed | Untitled LinkedIn Feed -->
+  <script is:inline slot="scripts" src="https://static.elfsight.com/platform/platform.js" async></script>
+</BaseLayout>

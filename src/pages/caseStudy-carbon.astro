@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<BaseLayout title="R2 Labs - Ship-based Carbon Capture" activeNav="caseStudies">
+  <Hero page="caseStudy-carbon" />
+
+  <div class="section half pcb" id="intro">
+      <div class="container">
+          <h4 class="center-align uppercase">Overview</h4>
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">The project showcases the design and implementation of
+                      a control and monitoring system for retrofitting on-board ship carbon capture.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Background</h4>
+                  <p>Commercial ships emit ~1 billion tons of CO2 annually which accounts for ~3% of global CO2
+                      emissions. A green energy startup out of London aims to alleviate this issue by using their
+                      innovative ship-based carbon capture system. They came to R2 Labs because, as a young team, they
+                      were looking for a modern solution for their control and monitoring system that was not
+                      dependent on proprietary vendor ecosystems.</p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/seabound/seabound2.png" class="circular">
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="section half lighter">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <img src="./images/seabound/seabound1.png" class="circular">
+              </div>
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Solution</h4>
+                  <p>R2 Labs implemented the R2 Autonomy Controller (RAC) and R2 Autonomy Monitor (RAM) as part of the
+                      on-board carbon capture system, thereby allowing for the following:</p>
+                  <h5>Control System</h5>
+                  <p>- The RAC is the main control hub, managing all carbon capture systems and the data flow bridge
+                      from the sensors to the database.</p>
+                  <h5>Hardware and Data Monitoring</h5>
+                  <p>- Provides real-time control over critical subsystems, such as blowers, pneumatic systems, and
+                      valves, ensuring fast and reliable responses.</p>
+                  <p>- The RAM was used to monitor and collect real-time data from various on-ship components using
+                      efficient, lightweight communications over the MQTT protocol.</p>
+                  <h5>Remote Monitoring:</h5>
+                  <p>- Grants secure remote performance and data monitoring of active carbon capture systems from
+                      anywhere.
+                  <p>- Interactive Dashboard: Web-based dashboard lets both the on- and off-ship teams monitor data
+                      from sensors and control relevant subsystems. </p>
+                  <p>- Onboard Database: Stores historical sensor and equipment data for reporting and further
+                      analysis. It enables the team to optimize the parameters of the on-ship carbon capture system.
+                  </p>
+                  <h5>Safety Design:</h5>
+                  <p>- The entire system was designed and implemented with full compliance to relevant maritime
+                      regulations, ensuring safe and reliable operation under harsh marine conditions.</p>
+
+
+
+
+
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="section half">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Results</h4>
+                  <p>The startup completed their first month-long on-board pilot test while sailing from Turkey to
+                      Greece in summer 2023 - and it was a success. They now use our system as the base architecture
+                      for the second iteration of their ship-based carbon capture system. The RAC and RAM were both
+                      used to their full capabilities, demonstrating that they are flexible and expandable platforms
+                      that can keep up with changing environments.</p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/seabound/seabound3.png" class="circular">
+              </div>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">This green energy startup is doing amazing work, and
+                      R2 Labs is proud to have helped them build the foundation for their ship-based carbon capture
+                      system.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+
+          <ContactCTA wide lineBreak />
+      </div>
+  </div>
+</BaseLayout>

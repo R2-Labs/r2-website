@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<BaseLayout title="R2 Labs - Agricultrual Robot" activeNav="caseStudies">
+  <Hero page="caseStudy-agriculture" />
+
+  <div class="section half pcb" id="intro">
+      <div class="container">
+          <h4 class="center-align uppercase">Overview</h4>
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">A leading agricultural robotics company out of Arizona
+                      is developing an Autonomous Mobile Robot (AMR) that thins out rows of lettuce and mechanically
+                      removes weeds in industrial farm settings. In order to function as designed, the AMR needs to be
+                      able to drive through a crop field and accurately classify the plants along its planned path.
+                      The R2 Autonomy Controller (RAC) allows that to happen.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Background</h4>
+                  <p>As farming labor is getting harder to find and margins are getting thinner, the agriculture
+                      industry is looking for ways to increase efficiency and reduce the cost of goods. This
+                      particular robotics company is working to reduce the labor cost associated with lettuce farming.
+                      Since lettuce crops need ample space to flourish, their rows need to be consistently weeded and
+                      thinned out to maximize growing potential.</p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/padma/padma1.jpg" class="circular">
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="section half lighter">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <img src="./images/padma/padma2.jpg" class="circular">
+              </div>
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Solution</h4>
+                  <p>The company approached R2 Labs for their AMR control project due to our unique solution for
+                      complex vision, motion, analysis, and data collection. The RAC was deployed to control all drive
+                      motors of the AMR, handle actuator IO, perform localization and navigation, and process camera
+                      images with an on-board AI model to differentiate weeds, healthy lettuce plants, and unhealthy
+                      lettuce plants.
+                  </p>
+
+                  <p>By fusing GPS and wheel position data, the AMR is now able to identify and track the locations of
+                      weeds and lettuce crops detected by the onboard cameras. That data is immediately fed to its
+                      electro-mechanical digger system that removes unwanted plants in real-time. Localization and
+                      navigational capabilities built into the RAC allow the agriculture company to run the AMR over
+                      long distances in both auto or manual modes. </p>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="section half">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Results</h4>
+                  <p>The customer's RAC-powered AMR can now be located via GPS, controlled and monitored over long
+                      distances, and, most importantly, track and remove weeds and lettuce plants in real-time.</p>
+                  <span>A computer vision model that allows it to seamlessly integrate into the robot's
+                      electro-mechanical system for digging</span>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/padma/padma4.gif" style="border-radius: 20px">
+              </div>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">The agriculture industry needs to optimize the farming
+                      process due to workforce reduction and cost increases. With R2 Labs' help, our customer is
+                      working to do just that. Their AMR has the potential to make the agriculture industry
+                      significantly more efficient, greatly reduce labor costs, and move the industry forward as a
+                      whole.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+
+          <ContactCTA wide lineBreak />
+      </div>
+  </div>
+</BaseLayout>

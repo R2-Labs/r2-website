@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<BaseLayout title="R2 Labs">
+  <Hero page="home" />
+
+  <div class="section half" id="solutions">
+    <div class="container">
+      <h4 class="center-align">TRUSTED BY</h4>
+      <div class="spacer-32"></div>
+      <div class="row">
+        <div class="col s6 m6 l3 partner">
+          <img loading="lazy" class="smaller" alt="Arduino Logo" src="./images/partners/arduino.png">
+        </div>
+        <div class="col s6 m6 l3 partner">
+          <img loading="lazy" alt="Seabound Logo" src="./images/partners/seabound.png">
+        </div>
+        <div class="col s6 m6 l3 partner">
+          <img loading="lazy" alt="Slip Robotics Logo" src="./images/partners/slip.png">
+        </div>
+        <div class="col s6 m6 l3 partner">
+          <img loading="lazy" class="smaller" alt="Andson Logo" src="./images/partners/andson.png">
+        </div>
+      </div>
+
+      <div class="spacer-32"></div>
+
+      <div class="row">
+        <div class="col s12 m6 l6">
+          <div class="card product">
+          <img loading="lazy" alt="Custom robotics solutions" src="./images/customRobotics.png"
+            style="width: 80%; margin: 0 auto; display: block;">
+          <h4 class="center-align uppercase">Tailor-made Solutions</h4>
+          <p class="center-align">Custom solutions for all your robotics and automation needs.</p>
+          <a href="./solutions.html#solutions"><button class="secondary" style="margin: 0 auto; display: block">Learn
+              More</button></a>
+          <div class="spacer-16"></div>
+        </div>
+        </div>
+        <div class="col s12 m6 l6">
+          <div class="card product">
+          <img loading="lazy" alt="RAC2 platform" src="./images/customPlatform.png"
+            style="width: 80%; margin: 0 auto; display: block;">
+          <h4 class="center-align uppercase">Next-Gen Control Platform</h4>
+          <p class="center-align">The control platform that turns any engineer into a roboticist and automation
+            expert.</p>
+          <a href="./solutions.html#rac"><button class="secondary" style="margin: 0 auto; display: block;">Learn
+              More</button></a>
+          <div class="spacer-16"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section half lighter" id="capabilities">
+    <div class="container">
+      <h3 class="center-align uppercase" data-aos="fade-down" data-aos-delay="100">Our Capabilities</h3>
+      <div class="row">
+        <div class="col s12 m1 l2">
+        </div>
+        <div class="col s12 m10 l8" data-aos="fade-down" data-aos-delay="150">
+          <p>R2 Labs builds robotic and automation control systems to help companies address skilled worker shortages,
+            increase operational efficiency, and decrease deployment time for newly introduced equipment. Our
+            cutting-edge RAC platform and tailor-made development services empower businesses to solve the most
+            demanding automation and robotics applications.</p>
+        </div>
+        <div class="col s12 m1 l2">
+        </div>
+      </div>
+
+      <div class="row noPadding">
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card solution">
+            <img loading="lazy" alt="Solutions icon" src="./images/icons/solutions.svg" class="capability">
+            <h5 class="center-align">End-to-End Solutions</h5>
+            <p>We handle all aspects of robotics and automation from system design and deployment to cloud integration
+              and continuous support.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card solution">
+            <img loading="lazy" alt="Bespoke icon" src="./images/icons/bespoke.svg" class="capability">
+            <h5 class="center-align">RAC-Powered Turnkey Solutions</h5>
+            <p>Easily control automated equipment with the RAC - Our all-in-one systems control product.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card solution">
+            <img loading="lazy" alt="Maintainable icon" src="./images/icons/maintainable.svg" class="capability">
+            <h5 class="center-align">Production-Grade Software</h5>
+            <p>Reap the benefits of high performance, low maintenance software built specifically for industrial
+              settings.
+            </p>
+          </div>
+        </div>
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card solution">
+            <img loading="lazy" alt="Prototype icon" src="./images/icons/prototype.svg" class="capability">
+            <h5 class="center-align">Prototypes + MVPs</h5>
+            <p>Turn your idea into reality with best-in-class mechanical and electrical design, fabrication, and
+              prototype
+              assembly services.</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="250">
+          <div class="card solution">
+            <img loading="lazy" alt="Computer vision icon" src="./images/icons/vision.svg" class="capability">
+            <h5 class="center-align">AI + Vision Systems</h5>
+            <p>Harness the power of AI models to intelligently monitor systems and use sensor feedback for process
+              optimization.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="250">
+          <div class="card solution">
+            <img loading="lazy" alt="Internet of Things icon" src="./images/icons/iot.svg" class="capability">
+            <h5 class="center-align">Industrial IoT Develoment</h5>
+            <p>Embrace Industry 4.0 and connect systems to optimize data flow and machine-to-machine communications.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="250">
+          <div class="card solution">
+            <img loading="lazy" alt="Arduino icon" src="./images/icons/arduino.svg" class="capability">
+            <h5 class="center-align">Cloud Integration + Remote Access</h5>
+            <p>Monitor and control your systems from afar.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l3" data-aos="fade-up" data-aos-delay="250">
+          <div class="card solution">
+            <img loading="lazy" alt="Control icon" src="./images/icons/control.svg" class="capability">
+            <h5 class="center-align">System Integration Services</h5>
+            <p>Bring together the full range of available technologies for a comprehensive solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <ContactCTA />
+
+    </div>
+  </div>
+
+  <CaseStudies />
+</BaseLayout>

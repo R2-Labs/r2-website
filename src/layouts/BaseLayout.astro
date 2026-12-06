@@ -1,0 +1,82 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { versioned } from '../lib/assetVersion';
+
+interface Props {
+  /** <title> text */
+  title?: string;
+  /** Nav key to highlight (see src/data/nav.json) */
+  activeNav?: string;
+}
+
+const { title = 'R2 Labs', activeNav } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>{title}</title>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://www.r2-labs.io" />
+  <meta name="description" content="Automation and Robotics Control for the Modern Workforce">
+  <meta name="keywords"
+    content="R2 Labs robotics, robotics, automation, atlanta, robotics solutions, automation solutions, robots, mechatronics">
+  <meta name="author" content="R2 Labs">
+
+  <meta property="og:site_name" content="R2 Labs" />
+  <meta property="og:title" content="R2 Labs">
+  <meta property="og:description" content="Automation and Robotics Control for the Modern Workforce">
+  <meta property="og:image" content="./images/previewLogo.png">
+  <meta property="og:url" content="https://www.r2-labs.io">
+  <meta property="og:type" content="website" />
+
+  <meta itemprop="name" content="R2 Labs" />
+  <meta itemprop="url" content="https://www.r2-labs.io" />
+  <meta itemprop="description"
+    content="R2 Labs is a provider of mechatronic design, development, and implementation solutions that span from product ideation to production" />
+  <meta itemprop="image" content="./images/logo.svg" />
+  <meta itemprop="thumbnailUrl" content="./images/logo.svg" />
+  <link rel="image_src" href="./images/logo.svg" />
+
+  <!--Google Analytics-->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3YYZ5FW7CW"></script>
+
+  <!--Favicons-->
+  <link rel="icon" type="image/png" href="./images/favicons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="./images/favicons/favicon.svg" />
+  <link rel="shortcut icon" href="./images/favicons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#ffffff">
+
+  <!--Import CSS-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href={versioned('./css/style.css')}>
+
+  <!--Let browser know website is optimized for mobile-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-3YYZ5FW7CW');
+  </script>
+
+  <Header active={activeNav} />
+
+  <slot />
+
+  <Footer />
+
+  <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script is:inline type="text/javascript" src={versioned('./js/main.js')}></script>
+  <slot name="scripts" />
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+---
+/**
+ * "It's time for a smarter way to control your equipment" + Contact Us button.
+ *   wide        – use the wider m10/l8 column (case study pages) instead of m8/l6
+ *   lineBreak   – break the default heading after "smarter way"
+ *   title       – override the heading text
+ *   topSpacers  – number of 32px spacers above the heading
+ *   gap         – spacer size between heading and button (16 or 32)
+ */
+interface Props {
+  title?: string;
+  wide?: boolean;
+  lineBreak?: boolean;
+  topSpacers?: number;
+  gap?: 16 | 32;
+  buttonText?: string;
+  href?: string;
+}
+
+const {
+  title,
+  wide = false,
+  lineBreak = false,
+  topSpacers = 0,
+  gap = 16,
+  buttonText = 'Contact Us',
+  href = './contactus.html',
+} = Astro.props;
+
+const side = wide ? 'col s12 m1 l2' : 'col s12 m2 l3';
+const main = wide ? 'col s12 m10 l8' : 'col s12 m8 l6';
+---
+
+<div class="row">
+  <div class={side}></div>
+  <div class={main} data-aos="fade-down" data-aos-delay="150">
+    {Array.from({ length: topSpacers }).map(() => <div class="spacer-32"></div>)}
+    <h4 class="center-align">
+      {title ?? (lineBreak
+        ? <Fragment>It's time for a smarter way <br>to control your equipment</Fragment>
+        : "It's time for a smarter way to control your equipment")}
+    </h4>
+    <div class={`spacer-${gap}`}></div>
+    <a href={href}><button style="margin: 0 auto; display: block;">{buttonText}</button></a>
+  </div>
+  <div class={side}></div>
+</div>

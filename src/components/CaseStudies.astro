@@ -1,0 +1,18 @@
+---
+/** Full "Case Studies" section: heading + cards */
+import CaseStudyCards from './CaseStudyCards.astro';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Case Studies' } = Astro.props;
+---
+
+<div class="section half" id="casestudies">
+  <div class="container">
+    <h3 class="center-align uppercase" data-aos="fade-down" data-aos-delay="100">{title}</h3>
+    <div class="spacer-32"></div>
+    <CaseStudyCards />
+  </div>
+</div>

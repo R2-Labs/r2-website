@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<BaseLayout title="R2 Labs - CNC Machine-tending Robot" activeNav="caseStudies">
+  <Hero page="caseStudy-cnc" />
+
+  <div class="section half pcb" id="intro">
+      <div class="container">
+          <h4 class="center-align uppercase">Overview</h4>
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">This case study discusses the implementation of three
+                      CNC machine-tending railed robots for a groundbreaking lights-out factory startup. R2 Labs used
+                      the R2 Autonomy Controller (RAC) to construct the control system for this high-mix low-volume
+                      environment. The robots were able to tend cells of CNC machines and execute work orders from the
+                      facility Manufacturing Execution System (MES). This allowed for custom parts to seamlessly be
+                      taken from through all phases of machining, post processing, and quality inspection.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Background</h4>
+                  <p>Machine downtime costs American manufacturers $50 billion per year. As labor costs and onshoring
+                      continue to increase, the manufacturing industry needs to adapt. Lights-out factories offer a
+                      solution to these growing demands as their complete automation can save businesses time and
+                      money by operating 24/7 with minimal human supervision.</p>
+                  <p>R2 Labs was tasked by a cutting-edge manufacturing startup to build the software and install the
+                      hardware for multiple 4-axis CNC tending railed robots.</p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/formlogic/formlogic2.jpg" class="circular">
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="section half lighter">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <img src="./images/formlogic/formlogic2.jpg" class="circular">
+              </div>
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Solution</h4>
+                  <p>After installing the machine-tending robot, R2 Labs implemented the RAC to control and monitor
+                      all operations, thereby allowing it to do the following:</p>
+                  <p>1. Link to the preexisting factory MES for timing and automatic loading and unloading of parts
+                  </p>
+                  <p>2. Interface with AMRs for unloading work pieces and loading finished pieces</p>
+                  <p>3. Communicate with CNC machines using OPC-UA</p>
+                  <p>4. Handle all realtime motion and IO control tasks within the RAC Linux environment</p>
+                  <p>5. Meet OSHA safety standards through use integrated safety PLCs and LiDARs</p>
+                  <p>Shop personnel can now monitor and modify operations remotely, a critical step for nighttime use
+                      with minimal supervision</p>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="section half">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Results</h4>
+                  <p>R2 Labs installed three RAC-controlled robots that tended six CNC machines each. The RAC allowed
+                      for total remote control and monitoring of facility operations, allowing employees to have eyes
+                      on the plant at all times and to modify job orders from afar.</p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <video autoplay loop muted plays-inline style="width: 100%; border-radius: 20px;">
+                      <source src="video/formlogic.mp4" type="video/mp4">
+                  </video>
+              </div>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">The automated machine tending controllers that R2 Labs
+                      developed for this deployment gave the customer an automated system for machine tending and
+                      material handling, demonstrating the real possibility of a fully lights-out factory. The
+                      customer enjoyed greatly reduced labor costs due to decreased employment needs and operator
+                      training requirements. The modularity and flexibility of the RAC allows for easy integration and
+                      expansion into multiple pre-existing systems, such as the facility MES and commercially
+                      available safety components.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+
+          <ContactCTA wide lineBreak />
+      </div>
+  </div>
+</BaseLayout>

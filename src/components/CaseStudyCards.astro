@@ -1,0 +1,36 @@
+---
+/** Row of case study cards, driven by src/data/caseStudies.json */
+import caseStudies from '../data/caseStudies.json';
+
+interface Props {
+  /** Fade-up the cards with AOS */
+  animate?: boolean;
+}
+
+const { animate = true } = Astro.props;
+---
+
+<div class="row">
+  {caseStudies.map((cs) => (
+    <div
+      class="col s12 m6 l3"
+      data-aos={animate ? 'fade-up' : undefined}
+      data-aos-delay={animate ? cs.aosDelay : undefined}
+    >
+      <a href={cs.href}>
+        <div class="card">
+          <div class="card-image">
+            <img loading="lazy" alt={cs.alt} src={cs.image}>
+          </div>
+          <div class="card-content">
+            <h4 class="card-title uppercase">{cs.title}</h4>
+            <p>{cs.summary}</p>
+            <ul>
+              {cs.tags.map((tag) => <li class={tag.class}>{tag.label}</li>)}
+            </ul>
+          </div>
+        </div>
+      </a>
+    </div>
+  ))}
+</div>

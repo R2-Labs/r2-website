@@ -1,0 +1,59 @@
+{
+  "home": {
+    "h1": "Control for the Modern Workforce",
+    "h2": "We build products and solutions that enable the automated future",
+    "video": "video/formlogic4.mp4",
+    "titleImage": {
+      "desktop": "./images/robotics.svg",
+      "mobile": "./images/roboticsMobile.svg",
+      "alt": "Robotics and Automation"
+    },
+    "scrollTo": "solutions"
+  },
+  "solutions": {
+    "h1": "Solutions",
+    "video": "video/formlogic4.mp4",
+    "scrollTo": "solutions"
+  },
+  "caseStudies": {
+    "h1": "Case Studies",
+    "image": "./images/blog.jpg",
+    "scrollTo": "casestudies"
+  },
+  "media": {
+    "h1": "Media",
+    "image": "./images/news.jpg",
+    "scrollTo": "news"
+  },
+  "about": {
+    "h1": "About Us",
+    "image": "./images/about.jpg",
+    "offset": "40vh",
+    "scrollTo": "solutions"
+  },
+  "contact": {
+    "h1": "Contact Us",
+    "image": "./images/atlanta.jpg",
+    "scrollTo": "contact"
+  },
+  "caseStudy-agriculture": {
+    "h1": "Autonomous Agricultural Robot",
+    "image": "./images/blog.jpg",
+    "scrollTo": "intro"
+  },
+  "caseStudy-carbon": {
+    "h1": "Ship-based Carbon Capture",
+    "image": "./images/seabound/seaboundHero.jpg",
+    "scrollTo": "intro"
+  },
+  "caseStudy-cnc": {
+    "h1": "CNC Machine-tending Robot",
+    "video": "video/formlogic.mp4",
+    "scrollTo": "intro"
+  },
+  "caseStudy-slipRobotics": {
+    "h1": "Autonomous Truck Loading / Unloading",
+    "image": "./images/slip/sliphero.jpg",
+    "scrollTo": "intro"
+  }
+}

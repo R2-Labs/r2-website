@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<BaseLayout title="Slip Robotics Automated Loading Robot - R2 Labs" activeNav="caseStudies">
+  <Hero page="caseStudy-slipRobotics" />
+
+  <div class="section half pcb" id="intro">
+      <div class="container">
+          <h4 class="center-align uppercase">Overview</h4>
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">Slip Robotics manufactures robots that address a major supply chain challenge: inefficient logistics hubs. Their SlipBots utilize multiple integrated sensors to enable autonomous trailer entries and exits in warehouse environments, creating a faster and safer workflow. To support the evolution of SlipBots, Slip Robotics partnered with R2 Labs for advanced embedded control solutions.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="spacer-40"></div>
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Background</h4>
+                  <p>Manufacturing facilities need a better way to transport their freight to warehouses, and the clear solution is automation. Traditionally, forklift operators spend ample time loading and unloading pallets, attempting to do so as quickly as possible. This rush can lead to employee injury and product damage. Concurrently, truck drivers are idling at the docks, wasting up to 23% of the workday waiting for their trailers to be packed. Slip Robotics was founded to solve this inefficiency. 
+                  </p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/slip/slip3.jpg" class="circular">
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="section half lighter">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <img src="./images/slip/slip2.jpg" style="border-radius: 20px">
+                  <img src="./images/slip/slip4.jpg" style="border-radius: 20px">
+                  <img src="./images/slip/slip5.jpg" style="border-radius: 20px">
+                  <div class="spacer-24"></div>
+              </div>
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Solution</h4>
+                  <p>Slip Robotics developed robots that enable anyone to autonomously load and unload any truck in five minutes without the need for complex IT integration or dock modifications. Operators remain safely on the dock throughout the process, improving both safety and operational efficiency. Recognizing the need for a robust robotic control system, Slip Robotics enlisted R2 Labs for their specialized expertise.</p>
+
+                  <span>"We were looking for a partner who could bridge all the gaps… a team fluent in electrical systems, ROS, and robotics, who understood our goals in an industrial environment and could bring it all together."</span>
+                  <div class="color-brand"> — Dennis Siedlak, Founder & CTO, Slip Robotics</div>
+                  <div class="spacer-24"></div>
+
+                  <p>This need for multidisciplinary fluency and adaptability led them to collaborate with R2 Labs, whose expertise in embedded control systems aligned perfectly with Slip Robotics' ambitious vision.</p>
+
+                  <span>"R2 is agile, and we value agility"</span>
+                  <div class="color-brand"> — Matt Marcum, Software Engineering Team Lead, Slip Robotics</div>
+                  <div class="spacer-24"></div>
+
+                  <p>R2 Labs developed and deployed a high-performance control architecture that manages synchronization and communication between the SlipBot's subsystems, including motion, navigation, sensing, pneumatics, safety, and data collection. The embedded system's updated sensing and control capabilities communicate time critical information to provide robust telemetry and diagnostic capabilities for engineers, technicians, and operators that use the SlipBots for dock operations. These improvements enhanced the reliability, usability, and safety of the SlipBots, while also allowing for future scalability, all made possible by R2 Labs' deep domain expertise and Slip Robotics' clear vision.
+                  </p>
+
+
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="section half">
+      <div class="container">
+          <div class="row">
+              <div class="col s12 m6 l6">
+                  <h4 class="uppercase">Results</h4>
+                  <p>R2 Labs provided Slip Robotics with embedded control solutions that increased reliability and enhanced sensing capabilities, thereby enabling Slip Robotics to further increase safety and productivity. These advancements also reduced operational downtime and positioned Slip Robotics to scale more efficiently.</p>
+              </div>
+              <div class="col s12 m6 l6">
+                  <img src="./images/slip/slip1.gif" style="border-radius: 20px">
+              </div>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="row">
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8">
+                  <h5 class="center-align" style="opacity: 0.7">The partnership between Slip Robotics and R2 Labs demonstrates how strategic collaboration and engineering excellence can drive innovation in industrial automation. By teaming with R2 Labs, Slip Robotics significantly advanced the autonomy, safety, and efficiency of their SlipBots. This initiative not only resolved critical logistical challenges but also established a scalable foundation for future growth. As automation continues to reshape supply chain operations, R2 Labs remains a trusted partner for companies seeking intelligent, future-ready control systems.</h5>
+              </div>
+              <div class="col s12 m1 l2"></div>
+          </div>
+
+          <ContactCTA wide topSpacers={3} gap={32} title="Reach out to us for help with your own automation needs" />
+      </div>
+  </div>
+</BaseLayout>

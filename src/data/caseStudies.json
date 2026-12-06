@@ -1,0 +1,58 @@
+[
+  {
+    "href": "./caseStudy-agriculture.html",
+    "image": "images/padma.jpg",
+    "alt": "Padma agricultural robot",
+    "title": "Agriculture Robot",
+    "summary": "Changing the world of weeding, one autonomous vehicle at a time.",
+    "tags": [
+      { "label": "RAC", "class": "rac" },
+      { "label": "Agriculture", "class": "ag" },
+      { "label": "Vision", "class": "vision" },
+      { "label": "AI", "class": "vision" }
+    ],
+    "aosDelay": 200
+  },
+  {
+    "href": "./caseStudy-cnc.html",
+    "image": "images/formlogic.jpg",
+    "alt": "Formlogic CNC robot",
+    "title": "Machine Tending Robot",
+    "summary": "Working to create a true lights-out factory.",
+    "tags": [
+      { "label": "RAC", "class": "rac" },
+      { "label": "Manufacturing", "class": "manu" },
+      { "label": "Vision", "class": "vision" },
+      { "label": "AI", "class": "vision" }
+    ],
+    "aosDelay": 250
+  },
+  {
+    "href": "./caseStudy-carbon.html",
+    "image": "images/seabound.jpg",
+    "alt": "Seabound carbon monitoring system",
+    "title": "Carbon Monitoring System",
+    "summary": "Capturing more data - and more carbon emissions.",
+    "tags": [
+      { "label": "RAC", "class": "rac" },
+      { "label": "RAM", "class": "ram" },
+      { "label": "Environment", "class": "enviro" },
+      { "label": "AI", "class": "vision" }
+    ],
+    "aosDelay": 300
+  },
+  {
+    "href": "./caseStudy-slipRobotics.html",
+    "image": "images/slip.jpg",
+    "alt": "SlipRobotics Pallet Loading/Unloading Robot",
+    "title": "Material Handling Robot",
+    "summary": "Expanding the possibilities of dock loading and unloading.",
+    "tags": [
+      { "label": "RAC", "class": "rac" },
+      { "label": "Manufacturing", "class": "manu" },
+      { "label": "Vision", "class": "vision" },
+      { "label": "AI", "class": "vision" }
+    ],
+    "aosDelay": 300
+  }
+]

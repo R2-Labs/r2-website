@@ -1,0 +1,106 @@
+---
+/**
+ * Page hero. Driven by an entry in src/data/heroes.json:
+ *   h1          – required headline
+ *   h2          – optional subheadline
+ *   image       – background image (static heroes)
+ *   video       – background video (takes precedence over image)
+ *   titleImage  – optional graphic above the h1 ({ desktop, mobile, alt })
+ *   offset      – top offset of the hero copy (default 35vh)
+ *   scrollTo    – id of the section the down-arrow scrolls to
+ */
+import heroes from '../data/heroes.json';
+
+export interface HeroData {
+  h1: string;
+  h2?: string;
+  image?: string;
+  video?: string;
+  titleImage?: { desktop: string; mobile: string; alt: string };
+  offset?: string;
+  scrollTo?: string;
+}
+
+interface Props {
+  /** Key into src/data/heroes.json */
+  page: keyof typeof heroes;
+}
+
+const hero = heroes[Astro.props.page] as HeroData;
+const { h1, h2, image, video, titleImage, offset = '35vh', scrollTo } = hero;
+
+// The home hero uses the .homeHero class (responsive offset) instead of an inline margin.
+const isHome = Boolean(titleImage);
+const containerClass = isHome ? 'container homeHero' : 'container';
+const containerStyle = isHome ? undefined : `margin-top: ${offset}`;
+const sectionStyle = !video && image
+  ? `background-image: url('${image}'); background-position: top center;`
+  : undefined;
+---
+
+{video ? (
+  <section class="video-container">
+    <!-- Clip wrapper: keeps the fixed video from showing outside the hero (e.g. overscroll bounce) -->
+    <div class="video-clip">
+      <video autoplay loop id="video-background" muted playsinline>
+        <source src={video} type="video/mp4">
+      </video>
+    </div>
+    <div class="section" id="mainHero">
+      <div class={containerClass} style={containerStyle}>
+        <div class="row">
+          <div class="col s12 m12 l12" data-aos="fade-down" data-aos-delay="1000">
+            {titleImage && (
+              <Fragment>
+                <div class="robotics">
+                  <img alt={titleImage.alt} src={titleImage.desktop}>
+                </div>
+                <div class="roboticsMobile">
+                  <img alt={titleImage.alt} src={titleImage.mobile}>
+                </div>
+                <div class="spacer-16"></div>
+              </Fragment>
+            )}
+            <h1 class="center-align">{h1}</h1>
+          </div>
+          {h2 && (
+            <Fragment>
+              <div class="col s12 m1 l2"></div>
+              <div class="col s12 m10 l8" data-aos="fade-up" data-aos-delay="1100">
+                <div class="spacer-32"></div>
+                <h2 class="center-align" style="font-size: 2.28rem; text-transform: none; opacity: 0.7">{h2}</h2>
+              </div>
+              <div class="col s12 m1 l2"></div>
+            </Fragment>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <div class="section" id="mainHero" style={sectionStyle}>
+    <div class={containerClass} style={containerStyle}>
+      <div class="row">
+        <div class="col s12 m12 l12" data-aos="fade-down" data-aos-delay="1000">
+          <h1 class="center-align">{h1}</h1>
+        </div>
+        {h2 && (
+          <Fragment>
+            <div class="col s12 m1 l2"></div>
+            <div class="col s12 m10 l8" data-aos="fade-up" data-aos-delay="1100">
+              <div class="spacer-32"></div>
+              <h2 class="center-align" style="font-size: 2.28rem; text-transform: none; opacity: 0.7">{h2}</h2>
+            </div>
+            <div class="col s12 m1 l2"></div>
+          </Fragment>
+        )}
+      </div>
+    </div>
+  </div>
+)}
+
+{scrollTo && (
+  <a href={`#${scrollTo}`} aria-label="Scrolls down to next section">
+    <div class="down"></div>
+  </a>
+)}

@@ -13,6 +13,11 @@
   scroll-behavior: smooth;
 }
 
+/* Overscroll must be set on the root element (the page scroller) to stop the bounce */
+html {
+  overscroll-behavior-y: none;
+}
+
 body {
   /* background: radial-gradient(circle, rgba(14,44,56,1) 0%, rgba(4,16,19,1) 50%); */
   background: #050e1d;
@@ -375,95 +380,6 @@ section {
   z-index: 0;
 }
 
-/* Logo */
-#logo {
-  background-image: url('../images/logo.svg');
-  background-repeat: no-repeat;
-  background-size: cover;
-  position: fixed;
-  top: 20px;
-  left: 40px;
-  height: 60px;
-  width: 210px;
-  transition-duration: var(--transition-duration);
-  z-index: 3;
-}
-
-#logo:hover {
-  transform: scale(1.05);
-  transition-duration: var(--transition-duration);
-}
-
-/* Nav */
-.header {
-  width: 100vw;
-  height: 100px;
-  position: fixed;
-  top: 0px;
-  left: 0px;
-  background: linear-gradient(#050e1dff, #050e1d00);
-  z-index: 2;
-}
-
-#nav {
-  position: fixed;
-  top: 0px;
-  right: 0px;
-  margin: 0;
-  padding: 0;
-  transition-duration: var(--transition-duration);
-}
-
-#nav a {
-  color: white;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-#nav {
-  margin-right: 30px;
-}
-
-#nav li {
-  display: inline-block;
-  font-size: 20px;
-  text-transform: uppercase;
-  line-height: 100px;
-  transition-duration: var(--transition-duration);
-  padding: 0 20px 0 20px;
-  /* border-bottom: 2px rgba(255,255,255,0.2) solid; */
-  margin: -2px;
-}
-
-#nav li a:hover, #nav li a.active {
-  color: var(--brand-color);
-  transition-duration: var(--transition-duration);
-  border-bottom: 2px var(--brand-color) solid;
-  cursor: pointer;
-}
-
-#navWrapper {
-  position: fixed;
-  right: -100vw;
-  width: 100vw;
-  height: 100vh;
-  transition-duration: var(--transition-duration);
-  z-index: 2;
-}
-
-#navTrigger {
-  width: 40px;
-  height: 40px;
-  position: fixed;
-  top: 30px;
-  right: 28px;
-  background-image: url('../images/icons/hamburger.svg');
-  z-index: 3;
-  display: none;
-  cursor: pointer;
-}
-
 /* The only rule that matters */
 #video-background {
   /*  making the video fullscreen  */
@@ -479,19 +395,35 @@ section {
 }
 
 .video-container {
+  position: relative;
   background: #051127BB;
   height: 100vh;
 }
 
+/* Clips the fixed background video to the hero so it can't show through
+   at the top/bottom overscroll bounce. clip (legacy) + clip-path for full browser support. */
+.video-clip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -100;
+  clip: rect(0, auto, auto, 0);
+  -webkit-clip-path: inset(0);
+  clip-path: inset(0);
+}
+
 .footer {
   padding: 100px 0;
-  background: url('../images/PCBbg.jpg');
+  background-color: #050e1d; /* page background; covers the fixed hero video */
+  /* background: url('../images/PCBbg.jpg'); */
   background-size: cover;
   background-position: top center;
 }
 
 .pcb {
-  background: url('../images/PCBbg.jpg');
+  /* background: url('../images/PCBbg.jpg'); */
   background-position: top center;
 }
 
@@ -650,29 +582,6 @@ nav .button-collapse {
 /* Change look / feel for smaller screen sizes */
 @media only screen and (max-width: 1040px) {
 
-  #nav {
-    top: 20vh;
-    right: 0;
-    width: 100vw;
-    margin-right: 0px;
-  }
-
-  #nav li {
-    font-size: 28px;
-    display: block;
-    text-align: right;
-    margin-right: 10px;
-  }
-
-  #nav li a:hover, #nav li a.active {
-    color: #fff;
-    border-bottom: 0px var(--brand-color) solid;
-  }
-
-  #nav button {
-    display: none;
-  }
-
   .roboticsMobile {
     display: block;
   }
@@ -681,36 +590,8 @@ nav .button-collapse {
     display: none;
   }
 
-  #navWrapper {
-    background-color: #746BFF66;
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    z-index: -1;
-    transition-duration: var(--transition);
-  }
-
-  #navWrapper.active {
-    z-index: 3;
-    right: 0rem;
-    transition-duration: var(--transition);
-  }
-
-  #navTrigger {
-    display: block;
-    right: 20px;
-    z-index: 4;
-  }
-
-  #navTrigger.active {
-    background-image: url('../images/icons/x.svg');
-  }
-
   #download {
     display: none;
-  }
-
-  #logo {
-    left: 20px;
   }
 
   h3 {
@@ -861,7 +742,7 @@ nav .button-collapse {
   background-color: #050e1d44;
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  z-index: 5;
+  z-index: 100; /* above the nav (z-index 10) */
   opacity: 1;
 }
 
@@ -871,28 +752,6 @@ nav .button-collapse {
   z-index: -1;
 }
 
-/* Scrollbar */
-.main-progressbar-container {
-  position: fixed;
-  left: 64px;
-  top: 20vh;
-  width: 2px;
-  height: 60vh;
-  background-color: rgba(225,255,225,0.2);
-  z-index: 1;
-  border-radius: 1px;
-}
-
-#main-progressbar {
-  width: 2px;
-  height: 0%;
-  border-radius: 1px;
-  background-color: var(--brand-color);
-  -webkit-transition: height .5s ease;
-  -o-transition: height .5s ease;
-  transition: height .5s ease;
-  box-shadow: 0px 8px 16px #53ff314a;
-}
 
 .card {
   background-color: rgba(255,255,255,0.03);
@@ -1049,10 +908,6 @@ nav .button-collapse {
 }
 
 @media only screen and (max-width: 992px) {
-  .main-progressbar-container {
-      display: none;
-  }
-
   .card {
     min-height: 520px;
   }
@@ -1079,5 +934,453 @@ nav .button-collapse {
 @media only screen and (min-width: 992px) {
   .product {
     min-height: 600px;
+  }
+}
+
+/* ==========================================================================
+   Top navigation: centered, pill-shaped, frosted-glass bar with a
+   hover-expanding mega menu (desktop) and fullscreen accordion (mobile).
+   Kept at the end of the file so it wins over the generic rules above.
+   ========================================================================== */
+
+:root {
+  --nav-gutter: 16px;
+  --nav-bg: rgba(255, 255, 255, 0.05);
+  /* Used only where backdrop-filter is unsupported, so text stays legible */
+  --nav-bg-fallback: rgba(5, 14, 29, 0.85);
+  --nav-bar-height: 56px;      /* 6 + 44 + 6 padding */
+  --nav-expanded-height: 300px;
+  --nav-radius: 28px;          /* half the bar height = perfect pill when closed */
+  --nav-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nav-speed: 0.35s;
+}
+
+/* Container: the pill. Expands downward on hover. */
+.site-nav {
+  position: fixed;
+  top: var(--nav-gutter);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--nav-gutter));
+  height: var(--nav-bar-height);
+  overflow: hidden;
+  z-index: 10;
+
+  border-radius: var(--nav-radius);
+  background: var(--nav-bg);
+  /* Prefixed first for Safari/iOS. Keep the literal value: WebKit ignores var() inside -webkit-backdrop-filter */
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+
+  transition: height var(--nav-speed) var(--nav-ease);
+}
+
+/* Top row: logo, links, CTA. Fixed height so nothing shifts when the pill expands. */
+.site-nav__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--nav-bar-height);
+  padding: 6px 6px 6px 20px;
+}
+
+/* style.css styles every <span> as thin italic (for pull quotes); reset inside the nav */
+.site-nav span {
+  font: inherit;
+}
+
+/* Logo */
+.site-nav__logo {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.site-nav__logo img {
+  display: block;
+  height: 44px;
+  width: auto;
+  transition: transform var(--transition-duration);
+}
+
+.site-nav__logo:hover img {
+  transform: scale(1.05);
+}
+
+/* Links */
+.site-nav__links {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 0 18px;
+  line-height: 44px;
+  font-family: "Saira", sans-serif;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  transition: color var(--transition-duration);
+}
+
+.site-nav__link:hover {
+  color: var(--brand-color);
+}
+
+/* Primary CTA (matches site button styling) */
+.site-nav__cta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 22px;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 999px;
+  background-color: var(--brand-color);
+  color: #04061d;
+  font-family: "Saira", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 16px #7467FF2c;
+  transition: transform var(--transition-duration), box-shadow var(--transition-duration);
+}
+
+.site-nav__cta:hover {
+  color: #04061d;
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px #7467FF46;
+}
+
+/* ---------- Mega menu ---------- */
+
+/* Absolutely positioned so its content never changes the pill's width */
+.site-nav__mega {
+  position: absolute;
+  top: var(--nav-bar-height);
+  left: 0;
+  right: 0;
+  height: calc(var(--nav-expanded-height) - var(--nav-bar-height));
+  padding: 20px 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-nav__menu {
+  position: absolute;
+  inset: 20px 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.site-nav__col-title {
+  margin: 0 0 12px;
+  font-family: "Saira", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.site-nav__col ul {
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__col li {
+  list-style: none;
+}
+
+.site-nav__sublink {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 0;
+  font-family: "Saira", sans-serif;
+  font-size: 17px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color var(--transition-duration);
+}
+
+.site-nav__sublink:hover {
+  color: var(--brand-color);
+}
+
+/* Expanded state: only on devices that can hover, at desktop widths */
+@media (hover: hover) and (min-width: 821px) {
+  .site-nav:hover,
+  .site-nav:has(:focus-visible) {
+    height: var(--nav-expanded-height);
+  }
+
+  .site-nav:hover[data-menu="solutions"] [data-menu-panel="solutions"],
+  .site-nav:hover[data-menu="resources"] [data-menu-panel="resources"],
+  .site-nav:hover[data-menu="company"] [data-menu-panel="company"],
+  .site-nav:has(:focus-visible)[data-menu="solutions"] [data-menu-panel="solutions"],
+  .site-nav:has(:focus-visible)[data-menu="resources"] [data-menu-panel="resources"],
+  .site-nav:has(:focus-visible)[data-menu="company"] [data-menu-panel="company"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.25s ease 0.08s, transform 0.25s ease 0.08s;
+  }
+}
+
+/* Mobile menu toggle (hidden on desktop). Overrides the global button styles. */
+.site-nav__toggle,
+.site-nav__toggle:focus,
+.site-nav__toggle:active,
+.site-nav__toggle:hover {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: url('../images/icons/hamburger.svg') center / 28px 28px no-repeat;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+}
+
+.site-nav__toggle[aria-expanded="true"] {
+  background-image: url('../images/icons/x.svg');
+}
+
+.site-nav__toggle:focus-visible,
+.site-nav__link:focus-visible,
+.site-nav__sublink:focus-visible,
+.site-nav__cta:focus-visible,
+.site-nav__logo:focus-visible {
+  outline: 2px solid var(--brand-color);
+  outline-offset: 2px;
+}
+
+/* Mobile accordion menu (hidden on desktop) */
+.site-nav__accordion {
+  display: none;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media only screen and (max-width: 820px) {
+  .site-nav {
+    display: flex;
+    flex-direction: column;
+    width: calc(100vw - 2 * var(--nav-gutter));
+    transition: top var(--nav-speed) var(--nav-ease), width var(--nav-speed) var(--nav-ease),
+      max-width var(--nav-speed) var(--nav-ease), height var(--nav-speed) var(--nav-ease),
+      padding var(--nav-speed) var(--nav-ease), border-radius var(--nav-speed) var(--nav-ease),
+      background-color var(--nav-speed) ease;
+  }
+
+  /* Fullscreen. The padding equals the old offset, so the bar stays exactly where it was. */
+  .site-nav.is-open {
+    top: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: var(--nav-gutter) var(--nav-gutter) 0;
+    border-radius: 0;
+  }
+
+  .site-nav__bar {
+    flex: none;
+    justify-content: space-between;
+    padding: 6px 6px 6px 16px;
+    gap: 6px;
+  }
+
+  .site-nav__logo {
+    margin-right: auto;
+  }
+
+  .site-nav__logo img {
+    height: 34px;
+  }
+
+  .site-nav__links,
+  .site-nav__mega {
+    display: none;
+  }
+
+  .site-nav__cta {
+    margin-left: 0;
+    padding: 0 16px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 14px;
+  }
+
+  .site-nav__toggle,
+  .site-nav__toggle:focus,
+  .site-nav__toggle:active,
+  .site-nav__toggle:hover {
+    display: block;
+  }
+
+  /* Accordion */
+  .site-nav__accordion {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 24px 8px calc(24px + env(safe-area-inset-bottom));
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .site-nav.is-open .site-nav__accordion {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+  }
+
+  .site-nav__acc-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Overrides the global button styles */
+  .site-nav__acc-trigger,
+  .site-nav__acc-trigger:focus,
+  .site-nav__acc-trigger:active,
+  .site-nav__acc-trigger:hover {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 18px 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    font-family: "Saira", sans-serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+  }
+
+  .site-nav__acc-trigger:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: -2px;
+  }
+
+  .site-nav__chevron {
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform var(--nav-speed) var(--nav-ease);
+  }
+
+  .site-nav__acc-trigger[aria-expanded="true"] .site-nav__chevron {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  /* Height animation via the grid 0fr -> 1fr technique (no fixed max-height) */
+  .site-nav__acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--nav-speed) var(--nav-ease);
+  }
+
+  .site-nav__acc-item.is-expanded .site-nav__acc-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .site-nav__acc-inner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    padding: 0 8px;
+    transition: visibility 0s linear var(--nav-speed);
+  }
+
+  .site-nav__acc-item.is-expanded .site-nav__acc-inner {
+    visibility: visible;
+    transition: none;
+  }
+
+  .site-nav__acc-inner > :last-child {
+    margin-bottom: 18px;
+  }
+
+  .site-nav__acc-group + .site-nav__acc-group {
+    margin-top: 16px;
+  }
+
+  .site-nav__acc-inner .site-nav__col-title {
+    margin: 4px 0 6px;
+  }
+
+  .site-nav__acc-inner .site-nav__sublink {
+    padding: 8px 0;
+    font-size: 19px;
+  }
+
+  .site-nav__overview {
+    margin-bottom: 8px;
+  }
+}
+
+/* Lock page scroll behind the open mobile menu */
+html.nav-open,
+html.nav-open body {
+  overflow: hidden;
+}
+
+@media only screen and (max-width: 360px) {
+  .site-nav__logo img {
+    height: 30px;
+  }
+
+  .site-nav__cta {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- No backdrop-filter support (older Firefox / Android browsers) ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-nav,
+  .site-nav.is-open {
+    background-color: var(--nav-bg-fallback);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .site-nav * {
+    transition: none !important;
   }
 }
