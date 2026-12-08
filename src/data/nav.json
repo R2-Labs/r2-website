@@ -3,29 +3,71 @@
     "key": "solutions",
     "label": "Solutions",
     "href": "./solutions.html",
-    "match": ["solutions"],
+    "match": [
+      "solutions"
+    ],
     "columns": [
       {
         "title": "Solutions",
         "items": [
-          { "label": "Quality Assurance", "href": "#" },
-          { "label": "Downtime Reduction", "href": "#" },
-          { "label": "Productivity Efficiency", "href": "#" }
+          {
+            "label": "Quality Assurance",
+            "href": "#"
+          },
+          {
+            "label": "Asset Orchestration",
+            "href": "#"
+          },
+          {
+            "label": "Productivity Tracking",
+            "href": "#"
+          }
         ]
       },
       {
         "title": "Industries",
         "items": [
-          { "label": "Metal", "href": "#" },
-          { "label": "Pharma", "href": "#" },
-          { "label": "Wire & Cable", "href": "#" }
+          {
+            "label": "Metal Processing",
+            "href": "#"
+          },
+          {
+            "label": "Pharma",
+            "href": "#"
+          },
+          {
+            "label": "Wire and Cable",
+            "href": "#"
+          },
+          {
+            "label": "Logistics",
+            "href": "#"
+          },
+          {
+            "label": "Consumer Packaged Goods",
+            "href": "#"
+          },
+          {
+            "label": "Wood",
+            "href": "#"
+          },
+          {
+            "label": "Manufacturing",
+            "href": "#"
+          }
         ]
       },
       {
         "title": "Products",
         "items": [
-          { "label": "RAC - V", "href": "#" },
-          { "label": "RAC - O", "href": "#" }
+          {
+            "label": "RAC - V",
+            "href": "#"
+          },
+          {
+            "label": "RAC - F",
+            "href": "#"
+          }
         ]
       }
     ]
@@ -34,15 +76,30 @@
     "key": "resources",
     "label": "Resources",
     "href": "./caseStudies.html",
-    "match": ["caseStudies", "media"],
+    "match": [
+      "caseStudies",
+      "media"
+    ],
     "columns": [
       {
         "title": "Resources",
         "items": [
-          { "label": "Partners", "href": "#" },
-          { "label": "Case Studies", "href": "./caseStudies.html" },
-          { "label": "Videos", "href": "#" },
-          { "label": "News", "href": "./media.html" }
+          {
+            "label": "Partners",
+            "href": "#"
+          },
+          {
+            "label": "Case Studies",
+            "href": "./caseStudies.html"
+          },
+          {
+            "label": "Videos",
+            "href": "#"
+          },
+          {
+            "label": "News",
+            "href": "./media.html"
+          }
         ]
       }
     ]
@@ -51,14 +108,26 @@
     "key": "company",
     "label": "Company",
     "href": "./about.html",
-    "match": ["about", "contact"],
+    "match": [
+      "about",
+      "contact"
+    ],
     "columns": [
       {
         "title": "Company",
         "items": [
-          { "label": "About", "href": "./about.html" },
-          { "label": "Media", "href": "./media.html" },
-          { "label": "Contact", "href": "./contactus.html" }
+          {
+            "label": "About",
+            "href": "./about.html"
+          },
+          {
+            "label": "Media",
+            "href": "./media.html"
+          },
+          {
+            "label": "Contact",
+            "href": "./contactus.html"
+          }
         ]
       }
     ]

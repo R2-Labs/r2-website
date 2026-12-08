@@ -9,12 +9,6 @@ interface Props {
 const { active } = Astro.props;
 const cta = { label: 'Book a Demo', href: 'https://cal.com/r2labs' };
 const isActive = (item: (typeof nav)[number]) => !!active && item.match.includes(active);
-
-// Mobile accordion: add an overview link when the top-level page isn't already a sub-item
-const withOverview = (item: (typeof nav)[number]) => {
-  const linked = item.columns.some((c) => c.items.some((i) => i.href === item.href));
-  return linked ? [] : [{ label: `${item.label} Overview`, href: item.href }];
-};
 ---
 
 <!-- Loader overlay -->
@@ -69,9 +63,6 @@ const withOverview = (item: (typeof nav)[number]) => {
         </button>
         <div class="site-nav__acc-panel" id={`acc-${item.key}`} role="region" aria-labelledby={`acc-btn-${item.key}`}>
           <div class="site-nav__acc-inner">
-            {withOverview(item).map((o) => (
-              <a class="site-nav__sublink site-nav__overview" href={o.href}>{o.label}</a>
-            ))}
             {item.columns.map((col) => (
               <div class="site-nav__acc-group">
                 {item.columns.length > 1 && <p class="site-nav__col-title">{col.title}</p>}

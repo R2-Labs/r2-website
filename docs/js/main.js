@@ -107,11 +107,30 @@ window.matchMedia("(min-width: 821px)").addEventListener("change", function (e) 
 (function () {
   const siteNav = document.getElementById("siteNav");
   if (!siteNav) return;
+  const MIN_HEIGHT = 300;
+  // Grow the expanded pill to fit the active panel (never below MIN_HEIGHT)
+  const fit = function (key) {
+    const panel = siteNav.querySelector('[data-menu-panel="' + key + '"]');
+    const mega = siteNav.querySelector(".site-nav__mega");
+    if (!panel || !mega) return;
+    if (!panel.offsetHeight) return; // hidden (mobile layout)
+    const needed = mega.offsetTop + panel.offsetTop + panel.offsetHeight + 24;
+    siteNav.style.setProperty("--nav-expanded-height", Math.max(MIN_HEIGHT, Math.ceil(needed)) + "px");
+  };
   siteNav.querySelectorAll(".site-nav__link[data-menu]").forEach(function (link) {
-    const select = function () { siteNav.dataset.menu = link.dataset.menu; };
+    const select = function () {
+      siteNav.dataset.menu = link.dataset.menu;
+      fit(link.dataset.menu);
+    };
     link.addEventListener("mouseenter", select);
     link.addEventListener("focus", select);
   });
+  siteNav.addEventListener("mouseenter", function () { fit(siteNav.dataset.menu); });
+  fit(siteNav.dataset.menu);
+  // Re-measure once web fonts have loaded (text metrics change)
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { fit(siteNav.dataset.menu); });
+  }
 })();
 
 //Clipboard
